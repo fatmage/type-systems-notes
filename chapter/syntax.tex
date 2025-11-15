@@ -377,14 +377,14 @@ because renamings map variables to variables, not to terms.
 
 Given substitution function $g\colon X\to\ITerm{Y}$
 we can extend it by a term $t\in\ITerm{Y}$ and obtain a substitution
-$g[\mapsto t]\colon \ITInc{X}\to\ITerm{Y}$.
+$t\triangleleft g\colon \ITInc{X}\to\ITerm{Y}$.
 Such an extension is defined as follows.
 \begin{align*}
-  g[\mapsto t]\;0 & = t &
-  g[\mapsto t]\;(\ITSucc\;x) & = g\;x
+  (t\triangleleft g)\;0 & = t &
+  (t\triangleleft g)\;(\ITSucc\;x) & = g\;x
 \end{align*}
 Now, we are in position to define a substitution for single variable
-\[ t\{t'\} = \eta[\mapsto t']^*\;t \textrm{,} \]
+\[ t\{t'\} = (t'\triangleleft\eta)^*\;t \textrm{,} \]
 where $\eta$ is an identity substitution:
 \[ \eta\;x = \ITVar{x}\textrm{.} \]
 Following our intuition, substitution $t\{t'\}$
@@ -490,8 +490,6 @@ We summarize our unified notations as follows.
 \item For possibly partial function~$f$ that maps variables to some
   elements, we write $f[x\mapsto v]$ for a function that maps $x$ to $v$
   and agrees with $f$ for other variables.
-  This is rather standard notation, but note that it coincides
-  with nameless operation $f[\mapsto v]$ defined in the previous section.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
