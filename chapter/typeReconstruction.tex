@@ -59,7 +59,7 @@ Type unification:
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Imperative Representation of Terms}
 
-\begin{verbatim}
+\begin{lstlisting}[style=OCaml]
   type tp_view =
     | Bool
     | Arr of tp * tp
@@ -82,7 +82,7 @@ Type unification:
   let set_uvar u t =
     (* here we can assert that u is None *)
     u := Some t
-\end{verbatim}
+\end{lstlisting}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{ML-Polymorphism}

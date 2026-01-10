@@ -10,26 +10,26 @@ in place when \texttt{float} is needed.
 We will say that \texttt{int} is a \emph{subtype} of float
 and write it as $\texttt{int} <: \texttt{float}$.
 In Java we have class inheritance:
-\begin{verbatim}
+\begin{lstlisting}[style=Java]
   class B extends A {
 
   }
-\end{verbatim}
+\end{lstlisting}
 An object of class \texttt{B} can be used as an object of class \texttt{A}.
 We can also look at modules in OCaml.
 A module of signature
-\begin{verbatim}
+\begin{lstlisting}[style=OCaml]
   sig
     val foo : t1
     val bar : t2
   end
-\end{verbatim}
+\end{lstlisting}
 is smaller than a module of signature
-\begin{verbatim}
+\begin{lstlisting}[style=OCaml]
   sig
     val foo: t1
   end
-\end{verbatim}
+\end{lstlisting}
 The former can be used in any place that the latter is needed.
 As always we will define our new relation $<:$ using inference rules.
 This relation should be reflexive and transitive.

@@ -13,13 +13,13 @@ of data structures out, limiting the set of operations that a user can perform
 directly on this structure to those defined as an interface.
 In C++ this behaviour is implemented by classes while in OCaml it is achieved
 by using modules, for example:
-\begin{verbatim}
+\begin{lstlisting}[style=OCaml]
     module M : sig
         type t
         val f : int -> t
         val g : t -> int
     end
-\end{verbatim}
+\end{lstlisting}
 
 The main idea is to hide the actual type of the structure, that is to substitute
 it with a new, abstract type, about which no information is available,
@@ -247,4 +247,3 @@ Before we get to the actual proof, we will show following lemma:
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Further Reading}
-

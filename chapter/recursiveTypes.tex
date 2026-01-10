@@ -236,7 +236,7 @@ Subsequently, we will merge some of these sets so that,
 in the end, they represent the equivalence classes of $\simeq$.
 This will be achieved using an Union-Find module with the following signature.
 
-\begin{verbatim}
+\begin{lstlisting}[style=OCaml]
   module UF : sig
     type 'a t
     val create : 'a -> 'a t
@@ -250,21 +250,21 @@ This will be achieved using an Union-Find module with the following signature.
       | Node of 'a t
     (* ... *)
   end
-\end{verbatim}
+\end{lstlisting}
 
 Now we can represent the trees with backward edges as
 
-\begin{verbatim}
+\begin{lstlisting}[style=OCaml]
   type tp = tpconstr UF.t
   and tpconstr =
     | UVar
     | Arr of tp * tp
     | Unit
-\end{verbatim}
+\end{lstlisting}
 
 and implement the \texttt{unify} function.
 
-\begin{verbatim}
+\begin{lstlisting}[style=OCaml]
   let rec unify t1 t2 =
     if UF.equal t1 t2 then ()
     else UF.union unify_tconstr t1 t2
@@ -277,7 +277,7 @@ and implement the \texttt{unify} function.
       t1
     | Unit, Unit -> Unit
     | Arr(_,_), Unit | Unit, Arr(_,_) -> failwith "cannot unify unit and function"
-\end{verbatim}
+\end{lstlisting}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Further Reading}

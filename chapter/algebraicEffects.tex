@@ -4,10 +4,10 @@
 \section{Motivation}
 
 % Pythagorean triples with backtracking in Helium
-\begin{verbatim}
+\begin{lstlisting}[style=Helium]
   effect BT = {
     fail : unit => a
-    filp : unit => Bool
+    flip : unit => Bool
   }
 
   let rec select a b =
@@ -28,7 +28,7 @@
     | flip () => resume True @ resume False
     | return x => [x]
     end
-\end{verbatim}
+\end{lstlisting}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Syntax and semantics}
@@ -156,7 +156,7 @@ Typing rules:
             {\Delta;\Sigma;\Gamma\vdash e\;* : \tau\{\varepsilon'/\alpha\} / \varepsilon}
 \end{mathpar}
 
-\begin{verbatim}
+\begin{lstlisting}[style=Helium]
   f : (unit -> unit) -> unit
 
   effect tick in
@@ -168,7 +168,7 @@ Typing rules:
     | tick ()   => \n.resume () (n+1)
     | return () => \n.n
     end 0
-\end{verbatim}
+\end{lstlisting}
 
 Problem: \texttt{f} may handle effect \texttt{tick}.
 

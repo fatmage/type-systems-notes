@@ -23,6 +23,45 @@
 % Our own macros and definitions
 \usepackage{macros}
 
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codeblue}{rgb}{0.08,0.06,0.71}
+\definecolor{codebackground}{rgb}{0.96,0.96,0.96}
+
+\lstset{
+    backgroundcolor=\color{codebackground},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{orange},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstdefinestyle{OCaml}{
+    language=[Objective]Caml
+}
+
+\lstdefinestyle{Java}{
+  language=Java
+}
+
+\lstdefinestyle{Helium}{
+    language=[Objective]Caml,
+    morekeywords={effect, handle, resume, return}
+}
+
 \title{Lecture Notes on Type Systems}
 \author{
   Piotr Polesiuk \and
